@@ -16,7 +16,7 @@ Attrition Evidence Lab (AEL) is a full-stack machine learning application for co
 - **Frontend:** React, TypeScript, Vite, Recharts
 - **Backend:** Python, FastAPI, Uvicorn, Pydantic
 - **Machine Learning:** Pandas, NumPy, Scikit-learn, Joblib, SciPy
-- **Explainability:** SHAP (optional, subject to Python 3.14 compatibility) with model-native / perturbation fallback
+- **Explainability:** SHAP (optional) with baseline perturbation fallback
 - **Testing:** Pytest, HTTPX
 
 ## Project Structure
@@ -30,7 +30,7 @@ EMPLOYEE_ATTRITION_PREDICTION/
 │   ├── architecture.md
 │   └── methodology.md
 ├── ml/
-│   ├── artifacts/         # Trained model bundles & real evaluation JSON outputs
+│   ├── artifacts/         # Locally generated model bundles and evaluation reports
 │   ├── data/              # User-supplied CSV datasets (gitignored)
 │   └── src/               # Schema validation, preprocessing, training, explanation, inference
 ├── backend/
@@ -46,9 +46,9 @@ EMPLOYEE_ATTRITION_PREDICTION/
 ### 1. Python Virtual Environment
 
 ```powershell
-C:\Users\mamat\AppData\Local\Programs\Python\Python314\python.exe -m venv .venv
+py -3.14 -m venv .venv
 .\.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 ```
 
 ### 2. Frontend Dependencies
@@ -96,7 +96,7 @@ Top 5 holdout permutation feature importances: `OverTime` (`0.1061`), `NumCompan
 Start the FastAPI backend (Terminal 1, from the repository root):
 
 ```powershell
-.\.venv\Scripts\uvicorn.exe backend.app.main:app --host 127.0.0.1 --port 8000
+.\.venv\Scripts\python.exe -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8000
 ```
 
 Start the Vite React frontend (Terminal 2):
@@ -112,5 +112,6 @@ Open `http://localhost:5173` in your browser (Vite proxies `/api` requests to `h
 
 ```powershell
 .\.venv\Scripts\python.exe -m pytest tests/ -v
-cd frontend && npm run build
+cd frontend
+npm run build
 ```
