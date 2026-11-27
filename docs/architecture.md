@@ -12,7 +12,7 @@ Attrition Evidence Lab follows a clean three-layer architecture with strict sepa
    - Exposes reusable single-record and batch prediction functions (`predict.py`).
 
 2. **Backend Layer (`backend/app/`)**
-   - Stateless FastAPI REST API wrapping `ml/src/` via `services.py`.
+   - FastAPI REST API wrapping `ml/src/` via `services.py`, with an in-process model bundle cache and locally persisted model and evaluation artifacts.
    - Reports explicit uninitialized status on `/api/health` and `/api/models/evaluation` when no trained artifact exists on disk.
    - Validates payloads with Pydantic schemas derived from actual trained artifact metadata.
 
