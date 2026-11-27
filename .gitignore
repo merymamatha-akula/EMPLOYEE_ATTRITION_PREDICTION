@@ -1,0 +1,40 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+*.egg-info/
+dist/
+build/
+
+# Node / Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+*.local
+
+# ML Data & Generated Artifacts (keep .gitkeep & READMEs)
+ml/data/*
+!ml/data/.gitkeep
+!ml/data/README.md
+ml/artifacts/*
+!ml/artifacts/.gitkeep
+*.joblib
+*.pkl
+
+# Environment & IDE
+.env
+.env.*
+.vscode/
+.idea/
+*.log
+Thumbs.db
+.DS_Store
+# TypeScript build cache
+*.tsbuildinfo
+
+# Frontend dependencies and builds
+frontend/node_modules/
+frontend/dist/
