@@ -17,11 +17,13 @@
 - **Numeric features:** Median imputation + scaling where appropriate inside `ColumnTransformer`.
 - **Categorical features:** Most-frequent imputation + `OneHotEncoder(handle_unknown="ignore")`.
 - **Models evaluated:**
-  - Simple baseline: `LogisticRegression`
-  - Ensemble models: `RandomForestClassifier`, `ExtraTreesClassifier`, `HistGradientBoostingClassifier`, and a soft `VotingClassifier` / `StackingClassifier`
+  - Baseline: `LogisticRegression`
+  - Ensemble candidates: `RandomForestClassifier`, `ExtraTreesClassifier`, and `HistGradientBoostingClassifier`
+- **Model selection:** Empirical selection via stratified cross-validation (`roc_auc`, `pr_auc`, or `f1`); if the `LogisticRegression` baseline achieves the highest CV score, it is selected rather than forcing an ensemble.
 - **Metrics recorded strictly from actual evaluation:** ROC-AUC, PR-AUC (Average Precision), F1, Precision, Recall, confusion matrix, and threshold curve coordinates.
+- **Scope boundaries:** No validated fairness audit (note: benchmark datasets such as IBM HR include `Gender`), no post-hoc probability calibration, and no distribution-shift robustness experiments are implemented.
 
 ## Explainability
 
-- Global feature importance is computed via held-out permutation importance or model-native importance.
+- Global feature importance is computed via held-out permutation importance, which measures predictive sensitivity when a feature is shuffled and does **not** establish causal relationships.
 - Local per-prediction explanations use `shap` when available and compatible with the runtime environment; otherwise, AEL falls back to a clearly labeled permutation/contribution method and surfaces the active explainer mode in API responses and UI.
